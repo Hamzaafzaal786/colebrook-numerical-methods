@@ -128,3 +128,7 @@ comparison table rather than treating one ranking as universal.
 - A valid bisection/false-position bracket must have opposite residual signs.
 - Newton and open methods can leave the physically meaningful domain if
   supplied poor starting values; invalid logarithm arguments are reported.
+
+## Made By:
+
+- Syed Hamza Afzaal (Software Engineer)
