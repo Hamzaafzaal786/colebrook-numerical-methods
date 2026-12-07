@@ -158,21 +158,30 @@ class SolverPage(tk.Frame):
 
     # ---------------------------------------------------------------- actions
     def _on_reset(self):
+        # 1. Recreate a fresh Problem object with default values
         p = Problem()
         self.app.problem = p
         self.app.results = {}
-        for key, _, _, _ in [(k, *v) for k, v in
-                             [(i[0], i[1], i[2], i[3]) for i in INPUTS]]:
-            pass
+
+        # 2. Reset all the text entry boxes in the GUI
         for key in self.vars:
-            self.vars[key].set(str(getattr(p, key)))
+            if hasattr(p, key):
+                self.vars[key].set(str(getattr(p, key)))
+                
+        # 3. Reset the checkbox and clear any red validation borders
         self.numeric_deriv.set(p.numeric_derivative)
         for e in self.entries.values():
             e.set_valid(True)
+
+        # 4. Clear the comparison table and analysis box
         for row in self.tree.get_children():
             self.tree.delete(row)
-        self.analysis_var.set("Defaults restored.")
+        self.analysis_var.set("Run the solver to see analysis.")
+
+        # 5. Update the status bar and refresh other pages
         self.app.set_status("↺ Defaults restored.", "info")
+        if self.app.current_page in ("convergence", "function", "iterations", "home"):
+            self.app._pages[self.app.current_page].on_show()
 
     def _on_solve(self):
         try:
